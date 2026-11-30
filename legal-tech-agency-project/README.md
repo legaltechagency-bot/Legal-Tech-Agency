@@ -27,13 +27,25 @@ Build menyalin `_headers` ke `public` sehingga header keamanan dan cache ikut da
 
 Build menentukan origin dari `SITE_URL` atau `site.config.json`. URL preview sementara tidak dipakai sebagai canonical. Untuk domain khusus, gunakan URL HTTPS lengkap di `SITE_URL` lalu redeploy.
 
-URL produksi ditetapkan ke `https://legaltechagency.my.id/`. Hosting tetap pada proyek Netlify `legaltechagency`. Build menghasilkan canonical URL, Open Graph, sitemap, dan robots.txt untuk domain resmi ini. Data terstruktur bisnis menggunakan microdata sehingga tetap bekerja dengan Content Security Policy tanpa mengizinkan inline JavaScript.
+URL produksi ditetapkan ke `https://legaltechagency.my.id/`. Hosting tetap pada proyek Netlify `legaltechagency`. Build menghasilkan canonical URL, Open Graph, sitemap, dan robots.txt untuk domain resmi ini. Beranda memakai microdata WebSite/LocalBusiness serta JSON-LD Organization yang dibuat dengan JSON.stringify pada tahap build. LocalBusiness dan Organization memakai ID entitas yang sama. JSON-LD berupa data non-eksekusi di HTML awal; CSP tetap tanpa unsafe-inline/unsafe-eval.
 
-Sitemap hanya berisi beranda. Halaman kebijakan (termasuk Disclaimer) memakai `noindex, follow` agar tidak menjadi halaman masuk dari pencarian; halaman tetap tersedia melalui footer untuk pengunjung.
+Judul beranda kini `Legal Tech Agency Tangerang | Legalitas & Digitalisasi`. Pembuka menekankan basis Tangerang dan pendampingan yayasan/UMKM; rincian layanan AI dan layanan lain tetap ada. Kontak menampilkan merek, situs resmi, alamat, PIC, dan profil Instagram/Facebook/TikTok. Pada 2026-11-30, pemilik mengonfirmasi handle `@legaltechagency` untuk semua platform; tiga URL profil tersebut disimpan pada `sameAs` di `site.config.json` dan juga tampil di halaman. Pembacaan profil secara publik oleh alat dibatasi platform, sehingga konfirmasi ini berasal dari pemilik, bukan klaim audit isi profil secara independen. URL LinkedIn dan Google Business Profile belum ditambahkan karena belum ada URL lengkap yang terkonfirmasi. Tautan Google Maps yang ada tetap merupakan tautan lokasi dan tidak diasumsikan sebagai profil sameAs.
+
+Sitemap build lokal berisi beranda, `/layanan/website-yayasan`, `/portofolio/wbs-digital-operations`, dan `/layanan/pendirian-yayasan`. Halaman layanan dan studi kasus memiliki canonical sendiri tanpa ekstensi `.html`; build menyiapkan HTML statis di subfolder `public`, lalu `_redirects` dan preview lokal memakai rewrite 200 untuk URL tersebut. Halaman kebijakan (termasuk Disclaimer) tetap memakai `noindex, follow` dan tersedia melalui footer.
+
+Halaman website yayasan disiapkan secara lokal pada 2026-11-29, belum dipublikasikan. Harga paket dan jadwal pasti tidak dicantumkan karena belum tersedia. Ketentuan pemegang akun domain/hosting, akses yang diserahkan, dan tanggung jawab perpanjangan perlu dikonfirmasi tertulis; ketentuan publik LTA saat ini merujuk proposal atau perjanjian terpisah. Opsi formulir, pengelolaan konten, serta maintenance tidak dinyatakan otomatis termasuk.
+
+Halaman pendampingan pendirian yayasan juga disiapkan lokal, belum dipublikasikan. Sumber resmi ditinjau pada 2026-11-29 dan ditautkan di halaman. Checklist persiapan konsultasi bukan daftar persyaratan hukum final; LTA dibedakan dari kewenangan notaris dan instansi. Harga, tarif PNBP, jaminan pengesahan, atau jumlah hari penyelesaian tidak dipublikasikan. Catatan sumber, batas verifikasi, serta kebutuhan peninjauan sebelum publikasi ada di `LEGAL-REVIEW-PENDIRIAN-20261129.md`.
+
+Studi kasus WBS disiapkan secara lokal pada 2026-11-29, belum dipublikasikan. Sumbernya hanya ringkasan WBS pada beranda. Visual memakai `assets/legal-tech-operations-illustration.png` yang sudah ditampilkan di beranda, dengan keterangan mockup, bukan tangkapan layar sistem aktif. Status proyek adalah uji coba; status penggunaan tujuh komponen belum dirinci, bukan diasumsikan selesai atau belum dibuat. Hasil tetap kualitatif sesuai ringkasan. Data tambahan yang perlu dikonfirmasi sebelum memperluas klaim: status tiap komponen, bukti penerimaan/serah terima, tanggal rilis dan URL website WBS, serta catatan pengukuran dampak dengan periode dan pembanding. Tidak ada identitas lengkap, data donatur, atau dokumentasi internal yang ditambahkan. Tautan layanan Website Yayasan tidak dimaksudkan sebagai bukti fitur yang sudah dibangun di WBS.
 
 Properti Domain `legaltechagency.my.id` sudah diverifikasi melalui TXT DNS di Google Search Console untuk `legaltechagency@gmail.com` pada 2026-11-26. Pertahankan record TXT verifikasi. Sitemap telah dikirim; uji langsung Google berhasil mengambilnya, tetapi laporan sitemap masih menampilkan kegagalan pengambilan. Verifikasi kepemilikan bukan bukti homepage sudah diindeks. Panduan dan status terperinci tersedia di `SEO-GUIDE.md`.
 
 `_redirects` ikut dalam output build agar alamat Netlify lama dan `www.legaltechagency.my.id` dialihkan ke domain resmi. Petunjuk record DNS Domainesia ada di README root repositori.
+
+## Baseline GEO
+
+Baseline pra-publikasi 30 November 2026, sepuluh pertanyaan calon klien, hasil Google AI Mode yang benar-benar diamati, status ChatGPT Search, dan audit analytics tersedia di [laporan GEO](reports/geo/2026-11-30/BASELINE.md). Bukti JSON dan gambar disimpan bersama laporan, di luar output publik. Analytics belum terkonfigurasi; kunjungan ChatGPT dan klik WhatsApp belum terukur, bukan nol.
 
 ## Mengubah Konten
 

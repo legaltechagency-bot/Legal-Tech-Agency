@@ -1,2 +1,5 @@
 https://legaltechagency.netlify.app/* https://legaltechagency.my.id/:splat 301!
 https://www.legaltechagency.my.id/* https://legaltechagency.my.id/:splat 301!
+/layanan/website-yayasan /layanan/website-yayasan.html 200
+/portofolio/wbs-digital-operations /portofolio/wbs-digital-operations.html 200
+/layanan/pendirian-yayasan /layanan/pendirian-yayasan.html 200

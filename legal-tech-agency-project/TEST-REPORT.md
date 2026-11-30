@@ -1,13 +1,13 @@
 # Static Website Test Report
 
-Latest automated test date: 2026-11-26
+Latest automated test date: 2026-11-30
 Target: generated `public` directory, served by the local preview in integration tests.
 Configured production origin: https://legaltechagency.my.id/ (hosted on Netlify).
 
 ## Automated Checks
 
 Command: `node --test tests/web.test.js`
-Result: 14 tests passed, 0 failed.
+Result: 18 tests passed, 0 failed, including homepage Organization JSON-LD, both foundation services, and the WBS case study. Earlier foundation-page runs intermittently failed in the verification-token build test and a subsequent service fetch. Captured child stderr identified an EBUSY file lock while unlinking generated public/cookies.html. Build cleanup uses the standard filesystem API's bounded retries (5 retries, 100 ms retry delay) inside the existing verified public directory. Child stderr is retained by the test for future diagnosis.
 
 - Deployment output contains only the explicitly allowed static files.
 - HTML pages, local links, anchor targets, scripts, styles, and images resolve.
@@ -19,7 +19,50 @@ Result: 14 tests passed, 0 failed.
 - Root Netlify configuration builds and publishes only generated static output without backend functions or catch-all rewrites. The build includes `_headers` for Netlify and the local preview.
 - Search metadata, business microdata, indexing directives, production origin precedence, and opt-in Search Console verification are covered.
 - Legacy Vercel configuration explicitly redirects `/` and all other paths permanently to the official domain. Netlify `_redirects` redirects only the old Netlify hostname and www, without a wildcard host loop.
-- The sitemap contains only the homepage. All five policy pages stay accessible from the footer and use `noindex, follow`, without robots.txt blocking crawler access.
+- The local build sitemap contains the homepage, foundation website service, WBS case study, and foundation establishment service, each indexable with a separate canonical URL. All five policy pages stay accessible from the footer and use `noindex, follow`, without robots.txt blocking crawler access.
+- Nested service HTML and its links/assets are covered by recursive publish/link checks. The clean service URL responds to GET and HEAD with HTTP 200, including a query string; unknown service paths remain HTTP 404. Static and JavaScript-configured consultation links preserve the official WhatsApp number and service-specific message.
+
+## Homepage Identity and Organization (2026-11-30)
+
+- Preview: `http://localhost:4176/`. HTTP 200, exact new title, one Organization JSON-LD block, and unchanged homepage canonical `https://legaltechagency.my.id/`. AI and other existing service sections remain. Normal build restored the official origin after tests.
+- JSON.parse validation checks the schema context/type, entity ID, name, URL, logo, address, telephone, ContactPoint, and sameAs against visible content and configuration. Only the homepage gets the Organization block; it is present in the initial HTML, not inserted by client JavaScript. No executable inline script was added.
+- Submitted the generated JSON-LD block (not the deployed production URL) to Schema Markup Validator via its code-snippet UI. Result: Organization recognized, no errors, no warnings. This is schema validation, not a Google indexing or rich-result guarantee. No Google recrawl request was made.
+- Existing LocalBusiness publisher microdata uses the same @id as the Organization block. CSP remains script-src self with no unsafe-inline or unsafe-eval; no CSP or application error/warning appeared in inspected browser logs.
+- The owner confirmed @legaltechagency for all platforms in this chat. Visible and sameAs URLs use Instagram, Facebook, and TikTok. Automated public profile inspection was unavailable (cache/robots restrictions), so ownership is owner-confirmed rather than independently demonstrated through profile content. LinkedIn/Google Business Profile were not guessed. No social login or message was performed.
+- Browser checks at actual widths 320 and 390 found no document-level horizontal overflow or clipped headings, buttons, or contact links. On mobile, the menu opens, choosing Kontak closes it and targets #kontak, and Escape closes it. Every rendered consultation URL uses wa.me/6285181760072 with the expected message; no WhatsApp message was sent.
+- Saved desktop/mobile homepage, mobile contact, and schema-validator screenshots. Production deployment, Git push, and public indexing validation remain outside this stage.
+
+## Foundation Establishment Preview (2026-11-29)
+
+- Final resumed verification on 2026-11-30: 17/17 tests passed and normal build succeeded after the final layout/documentation changes. The local preview was restarted on port 4176. Legal-source review remains dated 2026-11-29; the technical rerun is not a new legal review. No production deployment or Git push was performed.
+- Local URL: `http://localhost:4176/layanan/pendirian-yayasan`. Homepage, service URL, and sitemap returned HTTP 200. Generated canonical uses the official domain and the new clean path. No push, production deploy, or Search Console submission was performed.
+- Exact requested H1, distinct title/description, one canonical, index/follow, four sitemap URLs, five native FAQ entries, and the service-specific official WhatsApp message are covered by tests. GET/HEAD and query-string access succeed; removed admin/API paths remain 404.
+- The homepage Legalitas card link opens the new service. Browser-tested mobile menu, FAQ expansion, legal-source section, and JavaScript-configured consultation URLs. No WhatsApp message or private document was sent.
+- Widths 320, 390, 768, and 1440 showed no document-level horizontal overflow or clipped headings, buttons, FAQ summaries, or source-list items. Desktop/mobile and source-section screenshots were inspected. Existing logos and hero visual loaded; no error appeared in inspected browser logs.
+- Official legal references were checked through public sources on 2026-11-29. Evidence, limitations, and pre-publication review items are in `LEGAL-REVIEW-PENDIRIAN-20261129.md`. Automated assertions check the presence of links and review date, not ongoing validity of laws.
+- An initial static-content scan falsely rejected the official external JDIH URL because its path contains /api/. The scan now distinguishes quoted first-party /api/ paths from an external document link. Backend endpoint rejection tests remain in place; no backend was introduced. The corrected suite passed 17/17.
+- No service price, official tariff amount, guaranteed approval, fixed completion period, exhaustive legal checklist, or claim of notarial authority was added. Final client documents and case-specific legal decisions remain for the responsible professional.
+
+## WBS Case Study Preview (2026-11-29)
+
+- Local URL: `http://localhost:4175/portofolio/wbs-digital-operations`. Homepage, WBS page, related foundation service, and sitemap returned HTTP 200. No production deploy, Git push, Search Console submission, or indexing request was performed.
+- Added title, description, one canonical, index/follow, and the clean URL to the local sitemap. Open Graph/Twitter use the existing operations illustration, with an explicit mockup label in og:image:alt. Policy-page indexing behavior remains unchanged.
+- Browser-tested homepage portfolio link to WBS and the in-context Website Yayasan link. Mobile menu opens and closes on anchor selection. Existing logo and mockup loaded. No error was observed in inspected browser logs.
+- Widths 320, 390, 768, and 1440 showed no document-level horizontal overflow or clipped headings, buttons, or table cells. Desktop/mobile screenshots and the mobile component table were visually inspected.
+- The source is the existing homepage summary only. No additional WBS project repository or acceptance record was available in the workspace. Project-level trial status is distinct from component-level usage status, which remains unspecified for all seven listed components.
+- Existing qualitative outcomes are attributed to the summary, not presented as measured changes. No impact figures, user counts, client quote, live URL, go-live date, or completion claim was invented. The visual is a mockup, not a production screenshot.
+- Pending evidence: component-specific statuses, acceptance/handover records, website release details, and measured outcome records with dates and baseline. These omissions do not block this explicitly limited summary.
+- Netlify CDN rewrite behavior and production availability remain unverified until a separately authorized deploy. An older preview on port 4174 still had the prior route table; the current preview uses port 4175.
+
+## Foundation Service Preview (2026-11-29)
+
+- Local URL: `http://localhost:4174/layanan/website-yayasan`. No production deploy, Git push, Search Console submission, or indexing request was performed.
+- Exact requested title/H1, one canonical, index/follow, and the two sitemap URLs were verified in generated output. A normal build restored the official domain after tests used a test origin.
+- The homepage Website card opens the new service URL. Navigation, native ownership FAQ, and mobile menu open/close behavior were tested in the browser. The WhatsApp link/message was inspected; no message was sent.
+- Viewport widths 320, 390, 768, and 1440 had no horizontal overflow or clipped headings/buttons/FAQ summaries. Desktop and mobile screenshots were inspected; logo and the existing hero background loaded. No browser error was observed in the inspected logs.
+- The page describes optional foundation profile, programs, contacts, forms, WhatsApp, project phases, cost factors, handover discussion, and maintenance. No active form, backend, new price, client claim, or ownership promise was added.
+- Confirmation needed: domain/hosting account holder, exact access handover, renewal responsibilities, maintenance scope/fees, and project-specific schedule. Current public terms leave rights and obligations to a separate proposal/agreement; the ownership FAQ says this explicitly.
+- Preview routing reads the exact local 200 rewrite from `_redirects`; it is not an SPA fallback. Netlify CDN behavior can only be verified after a separately authorized deploy.
 
 ## Browser Checks (2026-10-07)
 

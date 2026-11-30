@@ -18,13 +18,18 @@ async function start() {
     }
   }
   const headers = { "Cache-Control": "public, max-age=0, must-revalidate", ...rules.get("/*") };
+  const rewrites = new Map();
+  for (const line of (await fs.readFile(path.join(root, "_redirects"), "utf8")).split(/\r?\n/)) {
+    const [from, to, status] = line.trim().split(/\s+/);
+    if (from?.startsWith("/") && to?.startsWith("/") && status === "200") rewrites.set(from, to);
+  }
   const server = http.createServer(async (req, res) => {
     if (!["GET", "HEAD"].includes(req.method)) {
       res.writeHead(405, { ...headers, Allow: "GET, HEAD" }); res.end(); return;
     }
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relative = pathname === "/" ? "index.html" : pathname.slice(1);
+      const relative = pathname === "/" ? "index.html" : (rewrites.get(pathname) || pathname).slice(1);
       const target = path.resolve(root, relative);
       const inside = path.relative(root, target);
       if (inside.startsWith("..") || path.isAbsolute(inside) || relative.split(/[\\/]/).some(part => part.startsWith("_") || part.startsWith("."))) throw new Error("Not found");
