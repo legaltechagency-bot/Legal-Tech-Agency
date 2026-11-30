@@ -138,3 +138,7 @@ Historical Vercel checks on 2026-10-07, before the move:
 - Search Console verification of Netlify is separate from the old Vercel property. Sitemap submission does not prove indexing.
 
 Deploy only the contents of `public`, or the deployment ZIP. Do not publish the previous demo backup or the entire source directory.
+
+## Production Deployment: 2026-11-30
+
+Application commit `1dc5e2c` was pushed to GitHub main and the updated output was verified on `https://legaltechagency.my.id/`. All 18 automated tests passed before publication. The homepage, three new pages, robots.txt and sitemap.xml return HTTP 200. The four content pages have their own official-domain canonicals and index/follow metadata; the production sitemap contains all four. Public content matches the tested build after text-format normalization, WhatsApp links use the official PIC, and the logo matches by SHA-256. Legacy Netlify/www redirects return 301 to the corresponding official service URL. Admin and the internal GEO report path return 404. See `DEPLOYMENT-20261130.md` for details and limitations; no Google index status or conversion data is inferred from deployment success.

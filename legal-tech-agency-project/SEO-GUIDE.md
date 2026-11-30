@@ -6,14 +6,14 @@ Hosting tetap Netlify. Domainesia mengelola registrasi dan DNS; tidak diperlukan
 
 ## Yang Sudah Diterapkan
 
-- Judul SEO dan judul berbagi beranda pada build lokal sejak 2026-11-30: `Legal Tech Agency Tangerang | Legalitas & Digitalisasi`. Pembuka dan deskripsi memperjelas basis Tangerang serta pendampingan legalitas, website, dan sistem operasional untuk yayasan/UMKM. Layanan lain tetap tersedia di bagian terkait. Perubahan ini belum dideploy.
+- Judul SEO dan judul berbagi beranda dipublikasikan pada 2026-11-30: `Legal Tech Agency Tangerang | Legalitas & Digitalisasi`. Pembuka dan deskripsi memperjelas basis Tangerang serta pendampingan legalitas, website, dan sistem operasional untuk yayasan/UMKM. Layanan lain tetap tersedia di bagian terkait.
 - Satu H1 brand, hierarki heading, konten HTML statis, dan tautan layanan yang bisa dibaca tanpa JavaScript.
 - Canonical, sitemap, robots, Open Graph, dan Twitter card memakai origin produksi yang sama.
 - Microdata WebSite, LocalBusiness, dan PostalAddress sesuai nama, kontak, alamat, dan jam yang tampil di website. JSON-LD Organization pada beranda memuat nama, URL canonical, logo, alamat, telephone, dan ContactPoint. ID Organization dan LocalBusiness sama: `https://legaltechagency.my.id/#organization`.
 - sameAs hanya berisi Instagram, Facebook, dan TikTok dengan handle `@legaltechagency`, berdasarkan konfirmasi eksplisit pemilik pada 2026-11-30; ketiganya juga ditautkan di Kontak. Platform membatasi pemeriksaan isi profil oleh alat. LinkedIn/Google Business Profile tidak ditebak dan memerlukan URL lengkap. Canonical beranda tetap `https://legaltechagency.my.id/`.
 - Tidak ada klaim rating, ulasan palsu, atau klaim sebagai kantor hukum dalam data terstruktur.
 - Halaman 404 mengirim HTTP 404 dan ditandai noindex. Halaman utama mengizinkan indexing.
-- Build lokal sejak 2026-11-29 memasukkan homepage, `/layanan/website-yayasan`, `/portofolio/wbs-digital-operations`, dan `/layanan/pendirian-yayasan` ke sitemap, masing-masing dengan canonical sendiri. Ketiga halaman baru belum dideploy; sitemap produksi belum diperbarui pada tahap ini. Disclaimer dan empat halaman kebijakan lainnya tetap memakai `noindex, follow`, HTTP 200, dan dapat dibuka dari footer. Halaman tersebut tidak diblokir di robots.txt agar Google dapat membaca noindex.
+- Sitemap produksi terverifikasi pada 2026-11-30 memuat homepage, `/layanan/website-yayasan`, `/portofolio/wbs-digital-operations`, dan `/layanan/pendirian-yayasan`, masing-masing dengan canonical sendiri dan HTTP 200. Disclaimer dan empat halaman kebijakan lainnya tetap memakai `noindex, follow` dan dapat dibuka dari footer. Halaman tersebut tidak diblokir di robots.txt agar Google dapat membaca noindex. Lihat `DEPLOYMENT-20261130.md`; akses publik ini bukan bukti indeks Google.
 - Tidak menambah tracker, cookie, login, database, atau Supabase.
 
 ## Verifikasi Search Console
